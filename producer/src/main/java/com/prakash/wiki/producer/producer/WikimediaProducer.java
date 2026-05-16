@@ -10,10 +10,10 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class WikimediaProducer {
 
-    private final KafkaTemplate<String, String> kafkaTemplate;
+    private final KafkaTemplate<String, String> kafkaTemp;
 
     public void sendMessage(String msg){
-        kafkaTemplate.send("wikimedia-stream", msg);
+        kafkaTemp.send("wikimedia-stream", msg);
         log.info("message posted successfully to wikimedia-stream topic : {}", msg);
     }
 }
